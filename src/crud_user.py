@@ -1,3 +1,4 @@
+import pymongo
 from db_connect import get_database
 from constants import (
     MESSAGE_CREATE_ERROR,
@@ -30,6 +31,13 @@ from constants import (
     USER_FIELD_NAME,
     USER_FIELD_ROLE,
     USERS_COLLECTION,
+    USER_FIELD_EMAIL,
+    SAMPLE_USER_EMAIL,
+    MESSAGE_TEST_BOUNCER,
+    MESSAGE_TEST_BOUNCER_USER1,
+    MESSAGE_TEST_BOUNCER_USER2,
+    SAMPLE_BOUNCER_USER1_NAME,
+    SAMPLE_BOUNCER_USER2_NAME
 )
 
 db = get_database()
@@ -40,10 +48,22 @@ if db is None:
 
 user_collection = db[USERS_COLLECTION]
 
-def create_user(name, role, city, country):
+
+def create_unique_email_index():
+    try:
+        index_name = user_collection.create_index(
+            [(USER_FIELD_EMAIL, pymongo.ASCENDING)], 
+            unique=True
+        )
+        print(f"Unique Email Index Verified/Created: {index_name}")
+    except Exception as e:
+        print(f"Index error (Duplicate email blocked!): {e}")
+
+def create_user(name, email, role, city, country):
     try:
         user_document = {
             USER_FIELD_NAME: name,
+            USER_FIELD_EMAIL: email,  
             USER_FIELD_ROLE: role,
             USER_FIELD_ADDRESS: {
                 USER_FIELD_CITY: city,
@@ -91,10 +111,13 @@ def delete_user(target_name):
 if __name__ == "__main__":
     print(MESSAGE_START_PIPELINE)
     
+    create_unique_email_index()
+    
     name = SAMPLE_USER_NAME
+    email = SAMPLE_USER_EMAIL  
     
     print(MESSAGE_TEST_CREATE)
-    create_user(name, SAMPLE_USER_ROLE, SAMPLE_USER_CITY, SAMPLE_USER_COUNTRY)
+    create_user(name, email, SAMPLE_USER_ROLE, SAMPLE_USER_CITY, SAMPLE_USER_COUNTRY)
     
     print(MESSAGE_TEST_READ)
     read_user(name)
@@ -110,5 +133,15 @@ if __name__ == "__main__":
     
     print(MESSAGE_TEST_READ_FINAL)
     read_user(name)
+    
+    print(MESSAGE_TEST_BOUNCER)
+    
+    print(MESSAGE_TEST_BOUNCER_USER1)
+    create_user(SAMPLE_BOUNCER_USER1_NAME, email, SAMPLE_USER_ROLE, SAMPLE_USER_CITY, SAMPLE_USER_COUNTRY)
+    
+    print(MESSAGE_TEST_BOUNCER_USER2)
+    create_user(SAMPLE_BOUNCER_USER2_NAME, email, SAMPLE_USER_ROLE, SAMPLE_USER_CITY, SAMPLE_USER_COUNTRY)
+    
+    delete_user(SAMPLE_BOUNCER_USER1_NAME)
     
     print(MESSAGE_PIPELINE_COMPLETE)

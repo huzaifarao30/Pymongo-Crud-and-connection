@@ -35,6 +35,15 @@ MESSAGE_PIPELINE_COMPLETE = "\n--- CRUD Cycle Complete ---"
 
 SAMPLE_USER_NAME = "Huzaifa"
 SAMPLE_USER_ROLE = "Software Engineering Intern"
-SAMPLE_USER_NEW_ROLE = "Senior Backend Engineer"
+SAMPLE_USER_NEW_ROLE = "Junior Backend Developer"
 SAMPLE_USER_CITY = "Lahore"
 SAMPLE_USER_COUNTRY = "Pakistan"
+
+USER_FIELD_EMAIL = "email"
+SAMPLE_USER_EMAIL = "huzaifa@example.com"
+
+MESSAGE_TEST_BOUNCER = "\n--- TESTING THE UNIQUE INDEX ---"
+MESSAGE_TEST_BOUNCER_USER1 = "Attempting to create User 1..."
+MESSAGE_TEST_BOUNCER_USER2 = "Attempting to create User 2 WITH THE EXACT SAME EMAIL..."
+SAMPLE_BOUNCER_USER1_NAME = "User One"
+SAMPLE_BOUNCER_USER2_NAME = "User Two"
